@@ -4,6 +4,10 @@
 #include <stdcountof.h>
 #include <stdio.h>
 
+#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
+#error Unsupported byte order
+#endif
+
 const u8 MPR_TMA_2I_VALUES[8] = {0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80};
 
 typedef enum : u8 {

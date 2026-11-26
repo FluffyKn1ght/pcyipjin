@@ -6,10 +6,6 @@
 #ifndef _PCYIPJIN_PCE_CPU_H
 #define _PCYIPJIN_PCE_CPU_H
 
-#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
-#error Unsupported byte order
-#endif
-
 #include "memory.h"
 #include "stdbool.h"
 
