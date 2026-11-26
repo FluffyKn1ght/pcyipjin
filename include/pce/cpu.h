@@ -23,7 +23,7 @@ typedef struct {
                    0) */
     bool v : 1; /**< Overflow flag (signed overflow/underflow) */
     bool n : 1; /**< Negative flag (set if bit 7 of ALU result is 1) */
-} CPUStatus;
+} PCE_CPUStatus;
 
 /**
  * @brief Represents a HuC6280 CPU (65C02 variant)
@@ -50,8 +50,8 @@ typedef struct {
     u16 pc; /**< Program counter */
 
     union {
-        CPUStatus status; /**< Status register, as a CPUStatus bitfield */
-        u8 p;             /**< Status register, as a byte */
+        PCE_CPUStatus status; /**< Status register, as a CPUStatus bitfield */
+        u8 p;                 /**< Status register, as a byte */
     };
 
     // TODO: Interrupt stuffs
