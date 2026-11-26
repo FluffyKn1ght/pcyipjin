@@ -31,13 +31,6 @@
 #define MEM_RAM_START 0x1F0000
 #define MEM_RAM_END 0x1FF7FF
 
-/**
- * @brief Represents different kinds of memory accesses
- */
-typedef enum : u8 {
-    MEMACCESS_CPU, /**< Memory accesses coming from the CPU */
-} MemoryAccess;
-
 typedef u8 (*BusReadFunc)(void*, u32);
 typedef void (*BusWriteFunc)(void*, u32, u8);
 typedef void (*BusFreeFunc)(void*);
