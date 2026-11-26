@@ -8,7 +8,6 @@
 
 #include "memory.h"
 #include "pce/cpu.h"
-#include "pce/graphics.h"
 
 #define MASTER_CLOCK 21'147'727
 #define CPU_CLOCKDIV_HIGH 3
@@ -34,8 +33,6 @@ typedef struct {
 
     HuC6280* cpu;   /**< The CPU this emulator uses */
     PCEMemory* mem; /**< The Memory bus this emulator uses */
-
-    PCEGraphics* gfx; /**< The graphics pipeline this emulator uses */
 
     u64 cycles; /**< Master clock cycle counter */
 } PCEEmulator;
