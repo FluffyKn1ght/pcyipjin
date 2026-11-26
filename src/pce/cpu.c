@@ -17,11 +17,11 @@ typedef enum : u8 {
     BLTADDR_ALTERNATE, /**< +1 then -1 */
 } BltAddressType;
 
-#define VEC_RESET 0xFFFE
-#define VEC_NMI 0xFFFC
-#define VEC_TIMER 0xFFFA
-#define VEC_IRQ1 0xFFF8
-#define VEC_IRQ2 0xFFF6 // also BRK
+#define VEC_RESET 0x00FFFE
+// #define VEC_NMI 0xFFFC
+#define VEC_TIMER 0x00FFFA
+#define VEC_IRQ1 0x00FFF8
+#define VEC_IRQ2 0x00FFF6 // also BRK
 
 #define SYNC() sync_func(sync_arg);
 
@@ -433,7 +433,7 @@ static void _block_transfer(HuC6280* cpu, PCEMemory* mem, BltAddressType src_add
     STACK_PULL(cpu->y);
 }
 
-void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem, void (*sync_func)(void*), void* sync_arg) {
+void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem) {
     cpu->status.i = true;
     cpu->status.d = false;
     cpu->mpr[7] = 0;
@@ -449,8 +449,8 @@ void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem, void (*sync_func)(void*), void*
     // TODO: HSM pin goes low
     // TODO: fill registers with garbage
 
-    READ(u8 reset_routine_low, VEC_RESET);
-    READ(u8 reset_routine_high, VEC_RESET + 1);
+    u8 reset_routine_low = pce_mem_read(mem, VEC_RESET);
+    u8 reset_routine_high = pce_mem_read(mem, VEC_RESET + 1);
     cpu->pc = reset_routine_low | (reset_routine_high << 8);
 }
 

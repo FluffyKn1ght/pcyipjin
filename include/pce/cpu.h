@@ -73,7 +73,7 @@ typedef struct {
  * @param sync_func The function to call to sync the system to the CPU
  * @param sync_arg The argument to pass to sync_func
  */
-void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem, void (*sync_func)(void*), void* sync_arg);
+void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem);
 
 /**
  * @brief Advances the CPU by 1 instruction.

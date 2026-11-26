@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static void _emu_cpu_sync(void* emuptr) {
+static void _advance_emu(void* emuptr) {
     PCEEmulator* emu = (PCEEmulator*)emuptr;
 
     u16 clocks = emu->cpu->high_speed ? CPU_CLOCKDIV_HIGH : CPU_CLOCKDIV_LOW;
@@ -31,9 +31,9 @@ void pce_emu_destroy(PCEEmulator* emu) {
 }
 
 void pce_emu_reset(PCEEmulator* emu, bool hard) {
-    pce_cpu_reset(emu->cpu, emu->mem, _emu_cpu_sync, (void*)emu);
+    pce_cpu_reset(emu->cpu, emu->mem);
 
     emu->cycles = 0;
 }
 
-void pce_emu_step(PCEEmulator* emu) { pce_cpu_step(emu->cpu, emu->mem, _emu_cpu_sync, (void*)emu); }
+void pce_emu_step(PCEEmulator* emu) { pce_cpu_step(emu->cpu, emu->mem, _advance_emu, (void*)emu); }
