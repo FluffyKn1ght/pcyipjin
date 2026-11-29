@@ -148,7 +148,7 @@ typedef struct {
 
     u8 _vram_rw_buf;
     bool _vram_read_write;
-    
+
     bool _irq;
 
     struct {
@@ -169,12 +169,34 @@ typedef struct {
     } _latched;
 } HuC6270;
 
+/**
+ * @brief Creates a new HuC6270 VDC chip instance
+ *
+ * @return The created VDC instance
+ */
 HuC6270* pce_vdc_create();
 
+/**
+ * @brief Resets the provided VDC
+ *
+ * @param vdc The VDC to reset
+ */
 void pce_vdc_reset(HuC6270* vdc);
 
+/**
+ * @brief Destroys the provided VDC
+ *
+ * @param vdc The VDC to destroy
+ */
 void pce_vdc_destroy(HuC6270* vdc);
 
+/**
+ * @brief Steps the provided VDC one pixel forward
+ *
+ * @param vdc The VDC to step forward
+ *
+ * @return The VDC's pixel and sync outputs
+ */
 PCE_DisplayChipOut pce_vdc_step(HuC6270* vdc);
 
 /**
@@ -196,6 +218,15 @@ u8 pce_vdc_read(HuC6270* vdc, u8 addr);
  */
 void pce_vdc_write(HuC6270* vdc, u8 addr, u8 value);
 
+/**
+ * @brief Checks whether the VDC wants to raise an IRQ
+ *
+ * @note This automatically resets the IRQ flag
+ *
+ * @param vdc The VDC to poll the IRQ status from
+ *
+ * @return Whether an IRQ was requested
+ */
 bool pce_vdc_irq(HuC6270* vdc);
 
 #endif
