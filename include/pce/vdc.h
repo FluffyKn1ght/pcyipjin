@@ -45,7 +45,7 @@ typedef enum : u8 {
 /**
  * @brief Represents a sprite on the HuC6270 VDC
  *
- * @note This doesn't map cleanly onto SATB contents, use pce_vdc_packspr()/pce_vdc_unpackspr()
+ * @note This doesn't map cleanly onto SATB contents! It is an intermediate representation.
  */
 typedef struct {
     u16 pos_y; /**< Y position (scanline) */
