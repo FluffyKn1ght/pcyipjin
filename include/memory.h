@@ -1,6 +1,6 @@
 /**
  * @file pce/memory.h
- * @brief Emulates a 21-bit memory bus with a generalized mechanism for attaching devices
+ * @brief Emulates a 21-bit memory bus with a mechanism for attaching devices
  */
 
 #ifndef _PCYIPJIN_PCE_MEMORY_H
@@ -41,9 +41,9 @@ typedef void (*BusFreeFunc)(void*);
 typedef struct {
     u32 start_addr;     /**< Start of address range */
     u32 end_addr;       /**< End of address range */
-    BusReadFunc read;   /**< Read function */
-    BusWriteFunc write; /**< Write function */
-    BusFreeFunc free;   /**< Free function */
+    BusReadFunc read;   /**< Read function (optional) */
+    BusWriteFunc write; /**< Write function (optional) */
+    BusFreeFunc free;   /**< Free function (optional) */
     void* userdata;     /**< Argument that will be passed into BusDevice functions */
 } PCEBusDevice;
 
@@ -65,7 +65,7 @@ PCEMemory* pce_mem_create();
 /**
  * @brief Attaches a device to a PCEMemory bus
  *
- * @details This is not reversible, you can't detach a BusDevice once it's been connected (and
+ * @details This is not reversible, you can't detach a PCEBusDevice once it's been connected (and
  * really, why would you need to?)
  *
  * @param mem The memory bus to attach the device to
@@ -97,7 +97,9 @@ u8 pce_mem_read(PCEMemory* mem, u32 addr);
 void pce_mem_write(PCEMemory* mem, u32 addr, u8 value);
 
 /**
- * @brief Frees a PCEMemory bus and all of its BusDevice objects
+ * @brief Frees a PCEMemory bus and all of its PCEBusDevice objects
+ *
+ * @note Only objects with a free function defined are freed by this
  *
  * @param mem The memory bus to free
  */

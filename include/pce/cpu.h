@@ -66,14 +66,26 @@ typedef struct {
 } HuC6280;
 
 /**
+ * @brief Creates a new HuC6280 CPU instance
+ *
+ * @return The created HuC6280 instance
+ */
+HuC6280* pce_cpu_create();
+
+/**
  * @brief Resets the CPU state.
  *
  * @param cpu The CPU to reset
  * @param mem The memory bus the CPU is connected to
- * @param sync_func The function to call to sync the system to the CPU
- * @param sync_arg The argument to pass to sync_func
  */
 void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem);
+
+/**
+ * @brief Destroys the provided CPU instance
+ *
+ * @param cpu The CPU to destroy
+ */
+void pce_cpu_destroy(HuC6280* cpu);
 
 /**
  * @brief Advances the CPU by 1 instruction.

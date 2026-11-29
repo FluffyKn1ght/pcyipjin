@@ -8,6 +8,8 @@
 
 #include "memory.h"
 #include "pce/cpu.h"
+#include "pce/vce.h"
+#include "pce/vdc.h"
 
 #define MASTER_CLOCK 21'147'727
 #define CPU_CLOCKDIV_HIGH 3
@@ -34,6 +36,11 @@ typedef struct {
     HuC6280* cpu;   /**< The CPU this emulator uses */
     PCEMemory* mem; /**< The Memory bus this emulator uses */
 
+    // TODO: VDC_A / VDC_B
+
+    HuC6270* vdc; /**< The VDC this emulator uses */
+    HuC6260* vce; /**< The VCE this emulator uses */
+
     u64 cycles; /**< Master clock cycle counter */
 } PCEEmulator;
 
@@ -56,9 +63,8 @@ void pce_emu_destroy(PCEEmulator* emu);
 /**
  * @brief Steps the provided emulator forward by 1 CPU instruction
  *
- * @note emu_reset() should be called before this
+ * @note pce_emu_reset() should be called before this
  *
-
  * @param emu The PCEEmulator to step forward
  */
 void pce_emu_step(PCEEmulator* emu);
@@ -67,9 +73,7 @@ void pce_emu_step(PCEEmulator* emu);
  * @brief Resets the provided emulator
  *
  * @param emu The PCEEmulator to reset
- * @param hard Whether to perform a soft-reset (pressing the button on the console) or a hard-reset
- * (power cycle)
  */
-void pce_emu_reset(PCEEmulator* emu, bool hard);
+void pce_emu_reset(PCEEmulator* emu);
 
 #endif

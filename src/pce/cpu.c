@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stdcountof.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
 #error Unsupported byte order
@@ -433,6 +434,8 @@ static void _block_transfer(HuC6280* cpu, PCEMemory* mem, BltAddressType src_add
     STACK_PULL(cpu->y);
 }
 
+HuC6280* pce_cpu_create() { return calloc(1, sizeof(HuC6280)); }
+
 void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem) {
     cpu->status.i = true;
     cpu->status.d = false;
@@ -453,6 +456,8 @@ void pce_cpu_reset(HuC6280* cpu, PCEMemory* mem) {
     u8 reset_routine_high = pce_mem_read(mem, VEC_RESET + 1);
     cpu->pc = reset_routine_low | (reset_routine_high << 8);
 }
+
+void pce_cpu_destroy(HuC6280* cpu) { free(cpu); }
 
 void pce_cpu_step(HuC6280* cpu, PCEMemory* mem, void (*sync_func)(void*), void* sync_arg) {
     READ(u8 opcode, cpu->pc);
